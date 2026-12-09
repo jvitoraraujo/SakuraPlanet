@@ -47,12 +47,20 @@ URL:      www.plyfly.net
    <Group description="Blog Title" selector=".header h1">
      <Variable name="header.font" description="Font" type="font"
          default="normal normal 60px 'Trebuchet MS',Trebuchet,sans-serif" value="normal normal 0px &#39;Trebuchet MS&#39;,Trebuchet,sans-serif"/>
+<<<<<<< HEAD
      <Variable name="header.text.color" description="Text Color" type="color" default="#ffffff" value="rgba(0, 0, 0, 0)"/>
+=======
+     <Variable name="header.text.color" description="Text Color" type="color" default="#ffffff"  value="rgba(0, 0, 0, 0)"/>
+>>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
    </Group>
 
    <Group description="Blog Description" selector=".header .description">
      <Variable name="description.text.color" description="Description Color" type="color"
+<<<<<<< HEAD
          default="$(body.text.color)" value="#666666"/>
+=======
+         default="$(body.text.color)"  value="#666666"/>
+>>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
    </Group>
 
    <Group description="Tabs Text" selector=".tabs-inner .widget li a">
@@ -105,8 +113,13 @@ URL:      www.plyfly.net
    </Group>
 
    <Group description="Sidebar Background" selector=".column-left-inner .column-right-inner">
+<<<<<<< HEAD
      <Variable name="widget.outer.background.color" description="Background Color" type="color" default="transparent" value="transparent"/>
      <Variable name="widget.border.bevel.color" description="Bevel Color" type="color" default="transparent" value="transparent"/>
+=======
+     <Variable name="widget.outer.background.color" description="Background Color" type="color" default="transparent"  value="transparent"/>
+     <Variable name="widget.border.bevel.color" description="Bevel Color" type="color" default="transparent"  value="transparent"/>
+>>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
    </Group>
 
    <Variable name="body.background" description="Body Background" type="background"
@@ -132,7 +145,11 @@ URL:      www.plyfly.net
    <Variable name="footer.background.gradient" description="Footer Background Gradient" type="url" default="none" value="none"/>
    <Variable name="mobile.background.overlay" description="Mobile Background Overlay" type="string"
        default="transparent none repeat scroll top left" value="transparent none repeat scroll top left"/>
+<<<<<<< HEAD
    <Variable name="mobile.button.color" description="Mobile Button Color" type="color" default="#ffffff" value="#ffffff"/>
+=======
+   <Variable name="mobile.button.color" description="Mobile Button Color" type="color" default="#ffffff"  value="#ffffff"/>
+>>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
    <Variable name="startSide" description="Side where text starts in blog language" type="automatic" default="left"/>
    <Variable name="endSide" description="Side where text ends in blog language" type="automatic" default="right"/>
 */
@@ -311,6 +328,7 @@ big { font-size: 50px; color: var(--sp-rosa-600); line-height: 30px; float: left
 .menudecoração a { color: var(--sp-azul-700); }
 .efeitoopc2 { width: 50px; height: 50px; opacity: .6; transition: .9s; text-align: center; }
 .efeitoopc2:hover { opacity: 1; border-radius: 35px; }
+<<<<<<< HEAD
 #parceiros { opacity: .8; transition: opacity 1s ease; }
 #parceiros:hover a { opacity: .2; }
 #parceiros a { opacity: .8; transition: opacity 1s ease; }
@@ -321,6 +339,12 @@ big { font-size: 50px; color: var(--sp-rosa-600); line-height: 30px; float: left
 .sp-social-icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 12px 0 0; }
 .sp-social-icons img { display: block; width: 35px; height: 35px; opacity: .85; transition: opacity .3s, transform .2s; }
 .sp-social-icons a:hover img { opacity: 1; transform: translateY(-2px); }
+=======
+#parceiros { opacity: .8; transition: all 1s ease; }
+#parceiros:hover a { opacity: .2; }
+#parceiros a { opacity: .8; transition: all 1s ease; }
+#parceiros a:hover { opacity: 1; }
+>>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
 
 /* ---------- Paginacao numerada (pagina inicial, marcadores e busca) ---------- */
 .pagenavi, #blog-pager { clear: both; text-align: center; margin: 30px auto 15px; padding: 8px 10px; font-size: 100%; }
@@ -477,7 +501,10 @@ img { height: auto; }
   .sp-menu .menuattitude:hover { background: var(--sp-azul-700); }
   .main-inner h2.date-header { position: static; display: inline-block; float: none; margin: 0 0 10px; }
   h3.post-title { padding: 0; }
+<<<<<<< HEAD
   .post-body img { height: auto !important; } /* posts antigos com altura fixa em linha nao distorcem */
+=======
+>>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
   .comments .comment-block { margin-left: 62px; }
   #rodape-creditos table, #rodape-creditos tbody, #rodape-creditos tr, #rodape-creditos td { display: block; width: 100% !important; }
 }
@@ -574,7 +601,11 @@ body.mobile { padding: 0 10px; background-size: 100% auto; }
       gapi.load(&quot;gapi.iframes:gapi.iframes.style.bubble&quot;, function() {
         if (gapi.iframes &amp;&amp; gapi.iframes.getContext) {
           gapi.iframes.getContext().openChild({
+<<<<<<< HEAD
               url: &#39;https://www.blogger.com/navbar/5086014451728961904?origin\x3dhttp://localhost:80&#39;,
+=======
+              url: &#39;https://www.blogger.com/navbar/5086014451728961904?origin\x3dhttps://www.blogger.com&#39;,
+>>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
               where: document.getElementById(&quot;navbar-iframe-container&quot;),
               id: &quot;navbar-iframe&quot;
           });
@@ -676,7 +707,11 @@ head.appendChild(script);
       <!-- Logo como imagem real (responsiva) em vez de background-image com altura fixa -->
       <div id='header-inner'>
         <a class='sp-logo-link' expr:href='data:blog.homepageUrl'>
+<<<<<<< HEAD
           <img class='sp-logo' expr:alt='data:title' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_headerimg&quot;' expr:src='data:sourceUrl' expr:width='data:width' fetchpriority='high'/>
+=======
+          <img class='sp-logo' expr:alt='data:title' expr:id='data:widget.instanceId + &quot;_headerimg&quot;' expr:src='data:sourceUrl' expr:height='data:height' expr:width='data:width' fetchpriority='high'/>
+>>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
         </a>
         <div class='sp-visually-hidden'>
           <h1 class='title'><b:include name='title'/></h1>
@@ -890,7 +925,11 @@ head.appendChild(script);
         <div class='post-outer'>
           <b:include data='post' name='post'/>
 
+<<<<<<< HEAD
 <center><img alt='' decoding='async' loading='lazy' src='https://3.bp.blogspot.com/-9c4z403gc3I/WHeNfgSyATI/AAAAAAAAFQY/Pm3pNqTd39cJ5iIQM-Dtl7cIBL_MauwJgCLcB/s620/barrinha.png'/></center> 
+=======
+<center><img src='https://3.bp.blogspot.com/-9c4z403gc3I/WHeNfgSyATI/AAAAAAAAFQY/Pm3pNqTd39cJ5iIQM-Dtl7cIBL_MauwJgCLcB/s620/barrinha.png'/></center> 
+>>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
 
           <b:include cond='data:blog.pageType in {&quot;static_page&quot;,&quot;item&quot;}' data='post' name='comment_picker'/>
         </div>
@@ -934,7 +973,11 @@ head.appendChild(script);
               <b:includable id='backlinkDeleteIcon' var='backlink'>
   <span expr:class='&quot;item-control &quot; + data:backlink.adminClass'>
     <a expr:href='data:backlink.deleteUrl' expr:title='data:top.deleteBacklinkMsg'>
+<<<<<<< HEAD
       <img alt='' src='//www.blogger.com/img/icon_delete13.gif'/>
+=======
+      <img src='//www.blogger.com/img/icon_delete13.gif'/>
+>>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
     </a>
   </span>
 </b:includable>
@@ -971,7 +1014,11 @@ head.appendChild(script);
       </div>
     <b:else/>
       <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:top.deleteCommentMsg'>
+<<<<<<< HEAD
         <img alt='' src='//www.blogger.com/img/icon_delete13.gif'/>
+=======
+        <img src='//www.blogger.com/img/icon_delete13.gif'/>
+>>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
       </a>
     </b:if>
   </span>
@@ -1418,6 +1465,7 @@ head.appendChild(script);
     box.innerHTML = '';
     box.appendChild(nav);
   }
+<<<<<<< HEAD
   function getTotal() {
     var key = 'sp-total:' + feedUrl + (term || '');
     try {
@@ -1431,6 +1479,10 @@ head.appendChild(script);
     });
   }
   getTotal().then(function (total) {
+=======
+  feed('max-results=0').then(function (j) {
+    var total = parseInt(j.feed.openSearch$totalResults.$t, 10);
+>>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
     var pages = Math.ceil(total / perPage);
     if (current > pages) { current = pages; }
     if (pages > 1) { render(pages); } else { box.innerHTML = ''; }
@@ -1470,7 +1522,11 @@ head.appendChild(script);
 
     <b:if cond='data:post.hasJumpLink'>
       <div class='jump-link'>
+<<<<<<< HEAD
         <p align='left'><a expr:href='data:post.url + &quot;#more&quot;' expr:title='data:post.title'><img alt='Leia mais' loading='lazy' src='https://2.bp.blogspot.com/-NzlI4WwdIvg/Vajhm6J5G9I/AAAAAAAADdE/ZaumP_i7nRA/s1600/2read.png'/></a></p>
+=======
+        <p align='left'><a expr:href='data:post.url + &quot;#more&quot;' expr:title='data:post.title'><img alt='Leia mais' src='https://2.bp.blogspot.com/-NzlI4WwdIvg/Vajhm6J5G9I/AAAAAAAADdE/ZaumP_i7nRA/s1600/2read.png'/></a></p>
+>>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
       </div>
     </b:if>
 
@@ -1883,7 +1939,11 @@ head.appendChild(script);
 <div id='rodape-creditos'>
 <table border='0' cellpadding='5' cellspacing='0' width='100%'>
 <tr>
+<<<<<<< HEAD
 <td style='width:72%;text-align:center;'>&#169; <a href='https://sakuraplanetscc.blogspot.com/'>Sakura Planet</a> - 2011&#8211;<span id='sp-year'>2026</span>. Todos os direitos reservados. Designer e criação por: <a href='https://jvitoraraujo.github.io/chaosdeva/' rel='nofollow noopener' target='_blank'>Vitor Araújo</a>.</td>
+=======
+<td style='width:72%;text-align:center;'>&#169; <a href='https://sakuraplanetscc.blogspot.com/'>Sakura Planet</a> - 2011&#8211;<span id='sp-year'>2026</span>. Todos os direitos reservados. Designer e criação por: <a href='https://twitter.com/chaosdevacelli' rel='nofollow' target='_blank'>Vitor Araújo</a>.</td>
+>>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
 
 </tr>
 </table>
@@ -1978,6 +2038,7 @@ document.getElementById('sp-year').textContent = new Date().getFullYear();
       <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
       <b:widget-setting name='displayWidth'>200</b:widget-setting>
       <b:widget-setting name='link'/>
+<<<<<<< HEAD
       <b:widget-setting name='caption'><![CDATA[Online desde <b>17.03.2011</b>, o <b>Sakura Planet</b> é há mais de 15 anos sua melhor fonte de conteúdos sobre <i>CardCaptor Sakura</i>. <br><br> <div class="sp-social-icons">
 <a href="https://www.facebook.com/CCS.SakuraPlanet" rel="noopener" target="_blank" title="Facebook"><img alt="Facebook" height="35" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgdmqXSAY73nmsu22hqBNP6Ld3X_O2r1R0x8_MmrOCU1f-pU_-eT3Ob4sGrQBF8r9wvnXIBEcHLdYjcgG3AJDc2BIR4_uCPV7s6_0Vc6clOYH3xynpQzE_AZUkiL4GNunepIfV5Udomsq_vx1zZRsnNaezAbVUZMjvMhyJBAKOQWSbw_7_S6CbQmUNRQ2G3/s70/facebook-rosa.png" width="35"/></a>
 <a href="https://x.com/CCSakuraPlanet" rel="noopener" target="_blank" title="X (antigo Twitter)"><img alt="X (antigo Twitter)" height="35" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEidHLWXx7R0IHGIFKhBeyFu-bnDcI-MhsTu0cbHEHKqeGGfcSDAg_L12CdCr-kJ48IZLUDk_alM8UvAB11O7eDW2j4uBLlezKt8nl6WkGiIJDmQuCqpsnA_MoDqN1yi3Sf9hB1roLLowdxISjxRtQkZXf4wzmIpye1sYnqoorLkt1SqBc5h5NwzFC8uSF-l/s70/x-rosa.png" width="35"/></a>
@@ -1985,6 +2046,9 @@ document.getElementById('sp-year').textContent = new Date().getFullYear();
 <a href="https://instagram.com/ccs_sakuraplanet" rel="noopener" target="_blank" title="Instagram"><img alt="Instagram" height="35" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiS5vlBeH_vYX833Gv2-fK-adi9ID3GvUJKBvHXJXcWEmfgDaB52UiV1SGaudg3I6BQ2eNyDHXwONRSiks5dQdmTMp-HsmVEKJrnBHzxaBwkaQm8tUAZypH-_XUUrbJi3xaXpKY6JtbpKckV5T1_cq30x3EeEzycPJW96x_nswa86cpdwRhmrhybRPpyIFi/s70/instagram-rosa.png" width="35"/></a>
 </div>
 ]]></b:widget-setting>
+=======
+      <b:widget-setting name='caption'><![CDATA[Online desde <b>17.03.2011</b>, o <b>Sakura Planet</b> é há mais de 15 anos sua melhor fonte de conteúdos sobre <i>CardCaptor Sakura</i>. <br><br> <center>    <a href="https://www.facebook.com/SccPlanet"><img style=" opacity: 0.5;" src="https://1.bp.blogspot.com/-n-1IrC7-IPs/VakPJrNKsWI/AAAAAAAADh4/gECK3rJHk_Q/s1600/facebook.png" onmouseover="this.style.opacity=1;this.filters.alpha.opacity=100" onmouseout="this.style.opacity=0.5;this.filters.alpha.opacity=50" /></a>     <a href="https://twitter.com/SccPlanet"><img style=" opacity: 0.5;" src="https://2.bp.blogspot.com/-k1kU4vISc8Y/VakPKQUN2bI/AAAAAAAADiE/yQ1dmjpB2wo/s1600/twitter.png" onmouseover="this.style.opacity=1;this.filters.alpha.opacity=100" onmouseout="this.style.opacity=0.5;this.filters.alpha.opacity=50" /></a>   <a href="https://sakuraplanetscc.tumblr.com"><img style=" opacity: 0.5;" src="https://1.bp.blogspot.com/-Dq-aGeS3BGY/VakPJlxJudI/AAAAAAAADiA/vvsAvNI-F10/s1600/tumblr.png" onmouseover="this.style.opacity=1;this.filters.alpha.opacity=100" onmouseout="this.style.opacity=0.5;this.filters.alpha.opacity=50" /></a>  <a href="https://plus.google.com/110942857234335474084/posts"><img style=" opacity: 0.5;" src="https://3.bp.blogspot.com/-ly_5Ey0yf-U/VakPJyvH3HI/AAAAAAAADh8/pURnUSzdAaI/s1600/google.png" onmouseover="this.style.opacity=1;this.filters.alpha.opacity=100" onmouseout="this.style.opacity=0.5;this.filters.alpha.opacity=50" /></a>]]></b:widget-setting>
+>>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
     </b:widget-settings>
     <b:includable id='main'>
     <b:if cond='data:title != &quot;&quot;'>
@@ -2215,6 +2279,7 @@ document.getElementById('sp-year').textContent = new Date().getFullYear();
     <b:widget-settings>
       <b:widget-setting name='content'><![CDATA[<div align="center">
 
+<<<<<<< HEAD
 <a href="https://www.editorajbc.com.br/" target="_blank" rel="noopener" title="Editora JBC"><img alt="Editora JBC" class="borderimage" decoding="async" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh9WLrB2rBxKgf2x4KJBzCiCLTCY-ylye1vzVTcgimDDdUegUXPeyJKy-KB1Um4mznVFQZuTOdTV9L0Wx3CaVCIG8Otwr65leN80qafMAG5Gu26REFKO_s4hK8tUekFY3FxWwD099clWc0j/s1600/Editora+JBC+-+Parceiro+%2528225x70px%2529.png" style="opacity: 1;" /></a>
 
 <a href="https://www3.nhk.or.jp/nhkworld/portuguese/top/index.html" target="_blank" rel="noopener" title="NHK World"><img alt="NHK World" class="borderimage" decoding="async" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjlplAaCRf4g4br2b3_B92izx4wWcqBB-oNf-R_mFE_Sgey5yCGJuWaGTPO_DLpK8EFTt5bMsYH1OpmAvUs8oHtV8tFjH2RWRC2L2xyNQNJdThwNbZLYfmTNB_GnCVn5WGssQNBIQkAz4Cd/s1600/NHK+World+Radio+Jap%C3%A3o+-+Parceiro+%28225x70px%29.jpg" style="opacity: 1;" /></a>
@@ -2230,10 +2295,28 @@ document.getElementById('sp-year').textContent = new Date().getFullYear();
 <a href="https://sword-project.blogspot.com/" target="_blank" rel="noopener" title="Sword Project"><img alt="Sword Project" class="borderimage" decoding="async" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhhtF7JnOrfdNERnp_Wb-LsaK5Ee-1ubaOLxjXCAGfOPbsZbZ0N5XGRPors4MXWbOXX9ZKn6eUtsh5UBS36go2o5fGGM7lI30BgKGv9HDxUy4cItoAn3iXLNV1cQxwqwq4u0TH-ojo_szPU/s1600/SP+-+04+%252870x70%2529.jpg" style="opacity: 1;" /></a>
 
 <a href="https://hotdanime.blogspot.com/" target="_blank" rel="noopener" title="H.O.T.D. Anime"><img alt="H.O.T.D. Anime" class="borderimage" decoding="async" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjv5G_WseYL0kLNPQ1ujnE7Xd8jGfsV43FMTqGC8Eya4BvqG0mC0zNoy73Y0GHIWtzfBcH2TUYK3mXKgzl7DVHoP0-9lYzb49upIA1zK3aigd2-s4nRrgSaiRbNgPxiQQ4HKhVlirglT_7b/s1600/SP+-+17+%252870x70%2529.jpg" style="opacity: 1;" /></a>
+=======
+<a href="https://www.editorajbc.com.br/" target="_blank" rel="noopener" title="Editora JBC"><img class="borderimage" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh9WLrB2rBxKgf2x4KJBzCiCLTCY-ylye1vzVTcgimDDdUegUXPeyJKy-KB1Um4mznVFQZuTOdTV9L0Wx3CaVCIG8Otwr65leN80qafMAG5Gu26REFKO_s4hK8tUekFY3FxWwD099clWc0j/s1600/Editora+JBC+-+Parceiro+%2528225x70px%2529.png" style="opacity: 1;" /></a>
+
+<a href="https://www3.nhk.or.jp/nhkworld/portuguese/top/index.html" target="_blank" rel="noopener" title="NHK World"><img class="borderimage" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjlplAaCRf4g4br2b3_B92izx4wWcqBB-oNf-R_mFE_Sgey5yCGJuWaGTPO_DLpK8EFTt5bMsYH1OpmAvUs8oHtV8tFjH2RWRC2L2xyNQNJdThwNbZLYfmTNB_GnCVn5WGssQNBIQkAz4Cd/s1600/NHK+World+Radio+Jap%C3%A3o+-+Parceiro+%28225x70px%29.jpg" style="opacity: 1;" /></a>
+
+<a href="https://www.facebook.com/clampproject/" target="_blank" rel="noopener" title="clampPROJECT"><img class="borderimage" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgN-zxvCqApdkoWd9r1PDYzcus_3r8FSqZg5Llkh7sRqQE4SjbsFe3_yByGSeG7-HymhdFtXqeMcnZ0I-MNWbVXl4LVxQm2DOFKV9ssEzs2WyqtLR8Tzp6k9CNTuoMP2S7T2zXS-BTj5NCC/s1600/SP+-+00.1+%252870x70%2529.jpg" style="opacity: 1;" /></a>
+
+<a href="https://aristocrat-scan.blogspot.com/" target="_blank" rel="noopener" title="Aristocrat Scan"><img class="borderimage" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhjESRjzewd74s0rYvABuWmSNu_fYiP5T3Ad9NmQ2VRMnYDxBElyJ2ODYdgCjlSy_wJKaRyLr3YRLTN9cpGxcQNnale5nrZIeoaPR9Emp29eYbna1xYxATp_qADJKj87FWWXZZeFtVckSd8/s1600/SP+-+01+%252870x70%2529.png" style="opacity: 1;" /></a>
+
+<a href="https://opcaoanime.blogspot.com/" target="_blank" rel="noopener" title="Opção Anime"><img class="borderimage" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzVuTi3c3A0mbf2gfs_QjJWSZ5PhNG4qitCmTLtWXL1BG5UPNe6HPq9uGNzVF1fD4X1AAHrPJmv_Bwcupk5BxyPXnY3tpnPCbq2DmtTkd-j1L7Qj0ZbdDRFFh44wxKvSgLo4KvsbCM-zfV/s1600/SP+-+02+%252870x70%2529.png" style="opacity: 1;" /></a>
+
+<a href="https://www.yaoitoshokan.com.br/" target="_blank" rel="noopener" title="Yaoi Toshokan"><img class="borderimage" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgt5AeMvgcTVzwzV1KtQ0r4MakRSMoIqwD2j-U0YGXZFvD0mviH4-OD55Ptp5QudXZXnR1BPE8974Tp3UoThDnkndq1Un_HJdUJKeI3AY-YN7ESuzEAluYdSqYTZKDxozJqkmccCE-S6pNQ/s1600/SP+-+03+%252870x70%2529.jpg" style="opacity: 1;" /></a>
+
+<a href="https://sword-project.blogspot.com/" target="_blank" rel="noopener" title="Sword Project"><img class="borderimage" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhhtF7JnOrfdNERnp_Wb-LsaK5Ee-1ubaOLxjXCAGfOPbsZbZ0N5XGRPors4MXWbOXX9ZKn6eUtsh5UBS36go2o5fGGM7lI30BgKGv9HDxUy4cItoAn3iXLNV1cQxwqwq4u0TH-ojo_szPU/s1600/SP+-+04+%252870x70%2529.jpg" style="opacity: 1;" /></a>
+
+<a href="https://hotdanime.blogspot.com/" target="_blank" rel="noopener" title="H.O.T.D. Anime"><img class="borderimage" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjv5G_WseYL0kLNPQ1ujnE7Xd8jGfsV43FMTqGC8Eya4BvqG0mC0zNoy73Y0GHIWtzfBcH2TUYK3mXKgzl7DVHoP0-9lYzb49upIA1zK3aigd2-s4nRrgSaiRbNgPxiQQ4HKhVlirglT_7b/s1600/SP+-+17+%252870x70%2529.jpg" style="opacity: 1;" /></a>
+>>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
 
 <div class="divspoiler"><img onclick="if (this.parentNode.nextSibling.childNodes[0].style.display != &#39;&#39;) { this.parentNode.nextSibling.childNodes[0].style.display = &#39;&#39;; } else { this.parentNode.nextSibling.childNodes[0].style.display = &#39;none&#39;;}" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjHYnr_wN_l8N4ZiVsFogf_PUtvwYRELdocjLrK-4NnYWaEO9f8Jkq3alOsVOIher2gTzYPwsjJKKX8_lucH14RWG-Afq9nC7vpo_bP2dAMonv8Ono_cpMvSmSJzhM9_ko4EQi-xrrrGjYE/s1600/maismenos001.png" /></div><div><div class="spoiler" style="display: none;">
 
 
+<<<<<<< HEAD
 <a href="https://andreiakennen.blogspot.com/" target="_blank" rel="noopener noreferrer" title="Andreia Kennen"><img alt="Andreia Kennen" class="borderimage" decoding="async" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgF6PikLZc6DGJrT7ZAZ8PgpEwnsu3ng0O_QAAN8LYy6zw7GFR9mbFepJDnxB0e5zqD6Ip4_FJ1nyqVtcOYykZhRmWG-spplgltLaxx8BDKXCyPysIYe-SRZ_42mVDopUhU-1GXSKmnject/s1600/SP+-+14+%252870x70%2529.jpg" style="opacity: 1;" /></a>
 
 <a href="http://haruhi.pokebras.jp/" target="_blank" rel="noopener" title="Haruhi"><img alt="Haruhi" class="borderimage" decoding="async" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgI0dBBV2nyCsqhKRHR15xM05qy4nps32HCwnEUhfzgXu8ZHxQKRQIpki43Ep2Ij50IU7uHNGbViY3n5o7ZOrJio67cljPruPFjSdUQKdAvihQMNPhpzEpAdp2Nul3P98iPhnLIVkSzmbmi/s1600/SP+-+07+%252870x70%2529.jpg" style="opacity: 1;" /></a>
@@ -2241,6 +2324,15 @@ document.getElementById('sp-year').textContent = new Date().getFullYear();
 <a href="https://otakusuge.blogspot.com/" target="_blank" rel="noopener" title="Otaku suge"><img alt="Otaku suge" class="borderimage" decoding="async" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjkBW6W4TDhyphenhyphenz8zWN2lscfntwDzSFuGskxZUFNSlqV4yFstDwAvpnKJfumckOkKefociHMbztmGF487WyVO3CfFeOwo3afJhPNJwDbDVRYL1p6TO2qEYamNJjAc5KQXw1HpKw0p6PhHhnDm/s1600/SP+-+19+%252870x70%2529.jpg" style="opacity: 1;" /></a>
 
 <a href="https://gliter-lovely.blogspot.com/" target="_blank" rel="noopener" title="GLITER Lovely"><img alt="GLITER Lovely" class="borderimage" decoding="async" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgR8Y3_A1E7_KbDOCWLHH-O9Yl-XK5U8Ld3ccmjIlC7VsW5xuQpQnIX8ernwQ3XkShhOz3jojRhvDQypbi4aAugEOnSno9ohL7I4Lv-ZOtTQOcImwW-ecjc7pFTL5HGBW7uI5QynIcysLWd/s1600/SP+-+11+%252870x70%2529.jpg" style="opacity: 1;" /></a>
+=======
+<a href="https://andreiakennen.blogspot.com/" target="_blank" rel="noopener noreferrer" title="Andreia Kennen"><img class="borderimage" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgF6PikLZc6DGJrT7ZAZ8PgpEwnsu3ng0O_QAAN8LYy6zw7GFR9mbFepJDnxB0e5zqD6Ip4_FJ1nyqVtcOYykZhRmWG-spplgltLaxx8BDKXCyPysIYe-SRZ_42mVDopUhU-1GXSKmnject/s1600/SP+-+14+%252870x70%2529.jpg" style="opacity: 1;" /></a>
+
+<a href="http://haruhi.pokebras.jp/" target="_blank" rel="noopener" title="Haruhi"><img class="borderimage" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgI0dBBV2nyCsqhKRHR15xM05qy4nps32HCwnEUhfzgXu8ZHxQKRQIpki43Ep2Ij50IU7uHNGbViY3n5o7ZOrJio67cljPruPFjSdUQKdAvihQMNPhpzEpAdp2Nul3P98iPhnLIVkSzmbmi/s1600/SP+-+07+%252870x70%2529.jpg" style="opacity: 1;" /></a>
+
+<a href="https://otakusuge.blogspot.com/" target="_blank" rel="noopener" title="Otaku suge"><img class="borderimage" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjkBW6W4TDhyphenhyphenz8zWN2lscfntwDzSFuGskxZUFNSlqV4yFstDwAvpnKJfumckOkKefociHMbztmGF487WyVO3CfFeOwo3afJhPNJwDbDVRYL1p6TO2qEYamNJjAc5KQXw1HpKw0p6PhHhnDm/s1600/SP+-+19+%252870x70%2529.jpg" style="opacity: 1;" /></a>
+
+<a href="https://gliter-lovely.blogspot.com/" target="_blank" rel="noopener" title="GLITER Lovely"><img class="borderimage" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgR8Y3_A1E7_KbDOCWLHH-O9Yl-XK5U8Ld3ccmjIlC7VsW5xuQpQnIX8ernwQ3XkShhOz3jojRhvDQypbi4aAugEOnSno9ohL7I4Lv-ZOtTQOcImwW-ecjc7pFTL5HGBW7uI5QynIcysLWd/s1600/SP+-+11+%252870x70%2529.jpg" style="opacity: 1;" /></a>
+>>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
 
 </div>
 </div>

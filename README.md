@@ -53,8 +53,12 @@ O layout é de duas colunas (posts e sidebar à direita), com cabeçalho em bann
 ├── theme/
 │   └── sakura-planet-theme.xml     # tema para importar no Blogger
 ├── assets/
+<<<<<<< HEAD
 │   ├── logo-sakura-planet.png      # logo/banner recolorido (1100×430, transparente)
 │   └── icones-sociais/             # Facebook, X, Tumblr e Instagram (rosa e azul, 128×128)
+=======
+│   └── logo-sakura-planet.png      # logo/banner recolorido (1100×430, transparente)
+>>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
 └── docs/
     └── guia-visual.html            # guia visual (abra no navegador)
 ```
@@ -103,9 +107,14 @@ Regras principais:
 - **Modelo base "Travel"**: Sookhee Lee — [plyfly.net](https://www.plyfly.net).
 - **Estilo de comentários**: papogarota.com.br.
 - **Personalização da data dos posts**: Garota do Olhar Sincero.
+<<<<<<< HEAD
 - **Design e criação do Sakura Planet**: Vitor Araújo ([@chaosdevacelli](https://x.com/chaosdevacelli)).
 - **Padronização visual, correções e paginação numerada (2026)**: feitas com apoio do Claude, da Anthropic.
 - **Ícones sociais**: glifos do [Font Awesome Free](https://fontawesome.com) (CC BY 4.0), recoloridos para a paleta.
+=======
+- **Design e criação do Sakura Planet**: Vitor Araújo ([@chaosdevacelli](https://twitter.com/chaosdevacelli)).
+- **Padronização visual, correções e paginação numerada (2026)**: feitas com apoio do Claude, da Anthropic.
+>>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
 - **Banner e ilustração**: arte original do Sakura Planet, com as personagens de *Card Captor Sakura*.
 
 ## Direitos autorais

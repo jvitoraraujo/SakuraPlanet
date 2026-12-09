@@ -1,5 +1,6 @@
 # Changelog
 
+<<<<<<< HEAD
 ## 1.3.0 — Dezembro de 2026
 
 ### Base
@@ -29,6 +30,8 @@
 - Os ícones usam as variáveis da paleta (`--sp-rosa-600`, `--sp-azul-700`) e têm `aria-label`.
 - **Conferir:** o link do Instagram (`instagram.com/sccplanet`) foi presumido a partir do padrão dos outros perfis.
 
+=======
+>>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
 ## 1.2.4 — Novembro de 2026
 
 ### Correções
