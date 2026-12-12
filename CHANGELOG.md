@@ -1,6 +1,60 @@
 # Changelog
 
-<<<<<<< HEAD
+## 1.6.1 — Dezembro de 2026
+
+### Tumblr
+- Removido o widget **Parceiros** da sidebar, com o CSS correspondente.
+
+## 1.6.0 — Dezembro de 2026
+
+### Tumblr (revisão com base na documentação oficial)
+- **Menu superior centralizado:** a regra `#menu { margin: .6em 0 0 }` zerava as margens laterais automáticas do contêiner e deixava o menu colado à esquerda em telas largas.
+- **Reblogs corretos:** o tema só exibia `{Body}`, o que faz posts reblogados perderem o conteúdo da cadeia. Todos os tipos de post (texto, foto, fotos, link, áudio, vídeo e pergunta) agora usam o padrão oficial `{block:NotReblog}` e `{block:RebloggedFrom}{block:Reblogs}`, com avatar e nome de quem reblogou.
+- **Posts de link:** `target="{Target}"` gerava o atributo duplicado `target="target="_blank""`. Agora usa `{Target}` como manda a documentação.
+- **Áudio:** `{AudioPlayerBlack}` (descontinuado) trocado por `{AudioEmbed}` e `{AudioPlayer}`.
+- **Fotos:** usa `{PhotoURL-1280}` no lugar de `{PhotoURL-HighRes}`, que pode vir vazio quando a foto não tem alta resolução.
+- **Paginação numerada nativa** (`{block:JumpPagination}`), sem adivinhar URLs; o JavaScript só acrescenta os atalhos "1 …" e "… N".
+- **Navegação entre posts** (`{block:PermalinkPagination}`) nas páginas de post.
+- **Títulos:** os posts usam `<h2>`; a página tem um único `<h1>`.
+- **Seguindo:** o código segue a documentação. O widget só aparece quando o Tumblr informa blogs seguidos.
+- `og:image` na página inicial, `prefers-reduced-motion` e miniaturas com tamanho definido.
+
+## 1.5.0 — Dezembro de 2026
+
+### Tumblr
+- **"Bem-vindos" acima de "Busca"** na sidebar.
+- **Conteúdo do "Bem-vindos" centralizado:** texto, imagens, ícones e listas de links colados na descrição ficam centralizados. Listas viram uma linha de links que quebra para a seguinte, e itens com a classe `menuattitude` aparecem como pílulas.
+- **Visual mais Tumblr:** cabeçalho em cada post com avatar do blog e nome, indicação de reblog ("↻ nome"), botões nativos de reblog e curtir (`{ReblogButton}` e `{LikeButton}`), tags como etiquetas arredondadas, aspas decorativas nas citações, zoom suave nas fotos e sombra ao passar o mouse sobre o post.
+
+## 1.4.2 — Dezembro de 2026
+
+### Tumblr
+- **Cabeçalho nítido:** o tema esticava a imagem até 1020 px, o que borrava as variações menores (como o cabeçalho compacto, de 839 px). Agora a imagem é exibida no tamanho natural, centralizada, e só encolhe em telas menores. As dimensões fixas 1024×417 do HTML foram removidas.
+- **Blocos do Tumblr equilibrados:** ao remover o widget de redes sociais da sidebar, os blocos `{block:IndexPage}`, `{block:IfDisplayFollowing}` e `{block:Following}` ficaram sem abertura, deixando seus fechamentos soltos. Os blocos foram restaurados.
+- Removidos o CSS e as opções (`Facebook URL`, `X URL`, `Instagram URL`) do widget social que deixou de existir no tema.
+
+## 1.4.1 — Dezembro de 2026
+
+### Tumblr
+- Duas variações de cabeçalho em `assets/header-tumblr/`: `header-tumblr-compacto.png` (logo + ilustração em 839×244 px, cerca de 43% mais baixa que o banner original) e `header-tumblr-so-logo.png` (só o brasão e o título, 613×244 px).
+- O cabeçalho do tema Tumblr agora usa o tamanho natural da imagem (sem esticar) e centraliza, e aceita qualquer uma das variações.
+- Removidas manchas de pixels quase invisíveis que existiam no arquivo original da logo.
+
+## 1.4.0 — Dezembro de 2026
+
+### Novo
+- **Tema para Tumblr** (`tumblr/sakura-planet-tumblr.html`), baseado no Fluid, da Pixel Union, e reescrito na identidade do Sakura Planet: mesmos tokens de cor, fontes, menu em pílulas com versão suspensa no celular, paginação numerada, cartões e sidebar alinhados e ícones sociais.
+- Layout responsivo (o original usava `viewport` fixo de 1000 px).
+
+### Removido do tema original
+- jQuery 1.7.1 em `http://`, Modernizr, CSS e JS hospedados em `static.tumblr.com`, widgets de Twitter, Flickr e Instagram, botão de compartilhar do Google+, código de conversão do Google Ads da Pixel Union e o script de personalização da Pixel Union.
+- Google Analytics antigo (`ga.js`), substituído por GA4 opcional.
+
+### Corrigido
+- Compartilhamento: Twitter passou a X (`x.com/intent/post`) e o Facebook usa o endereço atual de compartilhamento.
+- Atributo `title` do link de arquivo, que estava sem `=` no original.
+- Todos os recursos externos em `https`.
+
 ## 1.3.0 — Dezembro de 2026
 
 ### Base
@@ -30,8 +84,6 @@
 - Os ícones usam as variáveis da paleta (`--sp-rosa-600`, `--sp-azul-700`) e têm `aria-label`.
 - **Conferir:** o link do Instagram (`instagram.com/sccplanet`) foi presumido a partir do padrão dos outros perfis.
 
-=======
->>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
 ## 1.2.4 — Novembro de 2026
 
 ### Correções

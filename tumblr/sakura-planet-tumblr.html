@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faa7b9">
+<title>{Title}{block:TagPage} &bull; Posts com a tag &lsquo;{Tag}&rsquo;{/block:TagPage}{block:SearchPage} &bull; Busca: {SearchQuery}{/block:SearchPage}{block:PostSummary} &bull; {PostSummary}{/block:PostSummary}</title>
+{block:Description}<meta name="description" content="{MetaDescription}">{/block:Description}
+<link rel="shortcut icon" href="{Favicon}">
+<link rel="alternate" type="application/rss+xml" href="{RSS}">
+
+<!--
+  Sakura Planet para Tumblr
+  Base: tema "Fluid" (Pixel Union). Reescrito em 2026 com a identidade visual do Sakura Planet
+  (rosa, azul e branco), sem jQuery, sem CSS/JS externos do tema original e com layout responsivo.
+  Guia visual: docs/guia-visual.html
+-->
+
+<!-- Opcoes de personalizacao do Tumblr -->
+<meta name="if:Display following" content="1">
+<meta name="if:Display likes" content="1">
+<meta name="if:Hide about section" content="0">
+<meta name="image:Header" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgw6PF6QOPq_xv9QRg9eIvyX4Psn0jX3iHJAVd_XedLkT-CyiBU-LYFVlAzVJ_Bxmo7xP5jO2Sj7kJ6yqZjm2B7Hs-JKvp9v1QpeAlrphyphenhypheneu74Zyq4v1QBYYBXmoYF7Zqxcw2kcmW0Q_1MK566tcpqW4FglhOPKgCcJvxRHCM2x1zXvRNl_vG0HRKZaPoiY/s1024/logo-sakura-planet-2026.png">
+<meta name="image:Avatar" content="">
+<meta name="image:Background" content="https://1.bp.blogspot.com/-WLeEYEMpgnI/WHUt-M8BWpI/AAAAAAAAFNw/yYQIzjml3Lg70TvfiEaKzVYjyr_hIsYZgCK4B/s1600/base_bg.png">
+<meta name="text:Blog principal URL" content="https://sakuraplanetscc.blogspot.com/">
+<meta name="text:Disqus shortname" content="">
+<meta name="text:GA Measurement ID" content="">
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="{Title}">
+{block:PermalinkPage}
+<meta property="og:url" content="{Permalink}">
+<meta property="og:type" content="article">
+{block:Posts}
+{block:Text}{block:Title}<meta property="og:title" content="{PlaintextTitle}">{/block:Title}<meta property="og:description" content="{MetaDescription}">{/block:Text}
+{block:Photo}<meta property="og:image" content="{PhotoURL-500}">{block:Caption}<meta property="og:description" content="{PlaintextCaption}">{/block:Caption}{/block:Photo}
+{block:Photoset}{block:Photos}<meta property="og:image" content="{PhotoURL-500}">{/block:Photos}{block:Caption}<meta property="og:description" content="{PlaintextCaption}">{/block:Caption}{/block:Photoset}
+{block:Quote}<meta property="og:title" content="{PlaintextQuote}"><meta property="og:description" content="{PlaintextSource}">{/block:Quote}
+{block:Link}<meta property="og:title" content="{PlaintextName}"><meta property="og:description" content="{PlaintextDescription}">{/block:Link}
+{block:Audio}<meta property="og:title" content="{block:Artist}{Artist} - {/block:Artist}{block:TrackName}{TrackName}{/block:TrackName}">{block:AlbumArt}<meta property="og:image" content="{AlbumArtURL}">{/block:AlbumArt}{/block:Audio}
+{block:Answer}<meta property="og:title" content="{PlaintextQuestion}"><meta property="og:description" content="{PlaintextAnswer}">{/block:Answer}
+{/block:Posts}
+{/block:PermalinkPage}
+{block:IndexPage}<meta property="og:title" content="{Title}"><meta property="og:type" content="blog"><meta property="og:description" content="{MetaDescription}"><meta property="og:image" content="{PortraitURL-128}">{/block:IndexPage}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Sofia|Playball|Cookie&amp;display=swap">
+
+<style>
+/* =====================================================
+   SAKURA PLANET - tokens (os mesmos do tema do Blogger)
+   ===================================================== */
+:root {
+  --sp-rosa-100: #fff0f5; --sp-rosa-200: #ffd9e4; --sp-rosa-400: #faa7b9;
+  --sp-rosa-600: #dc6f93; --sp-rosa-700: #b8446b;
+  --sp-azul-100: #e2f1f9; --sp-azul-300: #78a7c8; --sp-azul-500: #459dc7;
+  --sp-azul-700: #1175a4; --sp-azul-900: #436590;
+  --sp-branco: #ffffff; --sp-texto: #444444; --sp-texto-suave: #666666;
+  --sp-sombra: rgba(67, 101, 144, .18); --sp-gap: 20px;
+  --sp-fonte-titulo: 'Playball', cursive; --sp-fonte-menu: 'Sofia', cursive;
+  --sp-fonte-destaque: 'Cookie', cursive;
+  --sp-fonte-texto: 'Trebuchet MS', Trebuchet, Arial, sans-serif;
+}
+*, *:before, *:after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--sp-texto); font: 14px/1.6 var(--sp-fonte-texto);
+  background: #fff {block:IfBackgroundImage}url({image:Background}) no-repeat fixed top right{/block:IfBackgroundImage};
+}
+img, iframe, video, embed, object { max-width: 100%; }
+img { height: auto; }
+a { color: var(--sp-azul-700); text-decoration: none; transition: color .3s; }
+a:visited { color: var(--sp-rosa-600); }
+a:hover { color: var(--sp-rosa-700); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--sp-azul-700); outline-offset: 2px; }
+::selection { background: var(--sp-rosa-200); color: var(--sp-texto); }
+.sp-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 10px; }
+
+/* ---------- Logo ---------- */
+#title { padding-top: 4px; }
+#title a { display: block; }
+#title img { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; } /* tamanho natural: nao amplia a imagem (evita perda de qualidade) */
+#title .texto { font: 52px/1.2 var(--sp-fonte-titulo); color: var(--sp-azul-700); text-align: center; padding: 24px 0; }
+
+/* ---------- Menu em pilulas ---------- */
+#menu { margin: .6em auto 0; position: relative; } /* auto mantem o menu centralizado (o shorthand zerava as margens laterais de .wrap) */
+#menu ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+#menu li a {
+  display: block; min-width: 100px; padding: 0 16px; line-height: 26px; text-align: center;
+  font: 16px/26px var(--sp-fonte-menu); color: var(--sp-texto); background: var(--sp-rosa-400);
+  border: 2px solid var(--sp-rosa-400); border-radius: 999px; box-shadow: 0 2px 6px var(--sp-sombra);
+  transition: background .3s, border-color .3s, color .3s;
+}
+#menu li a:visited { color: var(--sp-texto); }
+#menu li a:hover { background: var(--sp-azul-700); border-color: var(--sp-azul-700); color: var(--sp-branco); }
+#menu-toggle { display: none; }
+
+/* ---------- Layout ---------- */
+#container { display: flex; align-items: flex-start; gap: var(--sp-gap); padding: 20px 0; }
+#posts { flex: 1 1 0; min-width: 0; }
+#sidebar { flex: 0 0 300px; width: 300px; }
+
+/* ---------- Cartoes (posts e sidebar) ---------- */
+.post, .widget {
+  position: relative; background: var(--sp-branco); border-radius: 8px;
+  box-shadow: 0 4px 16px var(--sp-sombra); margin: 0 0 var(--sp-gap); padding: 20px 14px;
+}
+.post { border-top: 4px solid var(--sp-rosa-400); overflow-wrap: anywhere; }
+.widget { border-bottom: 5px solid var(--sp-azul-500); padding: 12px 14px; font-size: 12px; }
+.widget h2 {
+  margin: 0 0 .7em; padding: 4px 14px; text-align: center; border-radius: 999px;
+  font: normal 24px var(--sp-fonte-menu); color: var(--sp-texto); background: var(--sp-rosa-400);
+}
+.post-titulo { margin: 20px 0 8px; padding: 0 80px; text-align: center; border-bottom: 1px solid var(--sp-azul-500); font: normal 30px/1.2 var(--sp-fonte-titulo); }
+.post-titulo a { color: var(--sp-azul-700); text-shadow: 0 1px 1px #c5c5c5; }
+.post-titulo a:hover { color: var(--sp-rosa-700); }
+.post .data {
+  position: absolute; top: 14px; right: -8px; z-index: 2; padding: 4px 8px;
+  font: 11px var(--sp-fonte-texto); color: var(--sp-branco); background: var(--sp-rosa-700);
+}
+.post .data a, .post .data a:visited { color: var(--sp-branco); }
+
+/* ---------- Conteudo dos posts ---------- */
+.rte { line-height: 1.5; }
+.rte b, .rte strong { color: var(--sp-azul-700); }
+.rte i, .rte em { color: var(--sp-rosa-700); }
+.rte blockquote, .quote {
+  margin: 10px 0; padding: 8px 12px; text-align: center; font-size: 13px; color: #333;
+  background: var(--sp-azul-100); border-left: 6px solid var(--sp-azul-500); border-right: 6px solid var(--sp-azul-500); border-radius: 10px;
+}
+.quote { font-size: 18px; }
+.rte table { display: block; max-width: 100%; overflow-x: auto; }
+figure { margin: 0; text-align: center; }
+figcaption { margin-top: 10px; text-align: left; }
+.photo img { display: block; margin: 0 auto; border-radius: 6px; }
+.photoset { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px; }
+.photoset img { width: 100%; border-radius: 6px; }
+.embed iframe, .embed video { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 6px; }
+.link-title { padding: 0 !important; }
+.chat { list-style: none; margin: 0; padding: 0; }
+.chat li { padding: 6px 10px; }
+.chat li:nth-child(odd) { background: var(--sp-rosa-100); }
+.chat .quem { font-weight: bold; color: var(--sp-rosa-700); }
+.audio-details { margin: 8px 0 0; padding: 0; list-style: none; text-align: center; font-size: 13px; }
+.asker { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.asker img { width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--sp-rosa-400); }
+.pergunta { margin: 0 0 12px; padding: 10px 14px; background: var(--sp-rosa-100); border-radius: 10px; }
+
+/* ---------- Rodape do post ---------- */
+.meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 14px 0 0; padding: 6px 8px 0; list-style: none;
+  border-top: 1px dotted var(--sp-rosa-400); font: 20px var(--sp-fonte-destaque); letter-spacing: 1px;
+}
+.meta a { color: var(--sp-rosa-700); }
+.meta a:hover { color: var(--sp-azul-700); }
+.share { display: flex; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.share a, .share a:visited {
+  display: block; padding: 3px 12px; font: bold 12px var(--sp-fonte-texto); color: var(--sp-azul-700);
+  background: var(--sp-branco); border: 2px solid var(--sp-rosa-400); border-radius: 999px;
+}
+.share a:hover { color: var(--sp-branco); background: var(--sp-azul-700); border-color: var(--sp-azul-700); }
+
+/* ---------- Estilo Tumblr: cabecalho do post, botoes e tags ---------- */
+.post-topo { display: flex; align-items: center; gap: 10px; padding-right: 100px; margin: 0 0 6px; }
+.post-avatar { display: block; width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--sp-rosa-400); }
+.post-quem { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.post-blog { font: bold 14px var(--sp-fonte-texto); color: var(--sp-azul-700); }
+.rebloggou { font-size: 12px; color: var(--sp-texto-suave); }
+.acoes { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.acoes .share { margin: 0; }
+.botoes { display: flex; align-items: center; gap: 10px; }
+.meta .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.meta .tag { display: inline-block; padding: 0 10px; font: 14px/1.7 var(--sp-fonte-texto); letter-spacing: 0; color: var(--sp-azul-700); background: var(--sp-rosa-100); border: 1px solid var(--sp-rosa-200); border-radius: 999px; }
+.meta .tag:hover { color: var(--sp-branco); background: var(--sp-azul-700); border-color: var(--sp-azul-700); }
+.photo a, .photoset a { display: block; overflow: hidden; border-radius: 6px; }
+.photo img, .photoset img { transition: transform .4s ease; }
+.photo a:hover img, .photoset a:hover img { transform: scale(1.03); }
+.quote:before { content: '\201C'; display: block; font: 64px/.8 var(--sp-fonte-titulo); color: var(--sp-rosa-400); }
+.post:hover { box-shadow: 0 6px 22px var(--sp-sombra); }
+
+/* ---------- Paginacao numerada ---------- */
+#sp-pagenavi { clear: both; text-align: center; margin: 10px 0 20px; }
+#sp-pagenavi a, #sp-pagenavi span {
+  display: inline-block; min-width: 38px; margin: 3px; padding: 6px 12px; font: bold 16px/1.4 var(--sp-fonte-texto);
+  color: var(--sp-azul-700); background: var(--sp-branco); border: 2px solid var(--sp-rosa-400); border-radius: 999px;
+  box-shadow: 0 2px 6px var(--sp-sombra); transition: background .3s, color .3s, border-color .3s;
+}
+#sp-pagenavi a:visited { color: var(--sp-azul-700); }
+#sp-pagenavi a:hover { color: var(--sp-branco); background: var(--sp-azul-700); border-color: var(--sp-azul-700); }
+#sp-pagenavi .atual { color: var(--sp-branco); background: var(--sp-rosa-700); border-color: var(--sp-rosa-700); }
+#sp-pagenavi .pontos { min-width: 0; padding: 6px 2px; color: var(--sp-rosa-600); background: none; border: 0; box-shadow: none; }
+
+/* ---------- Sidebar ---------- */
+#search-form { display: flex; gap: 6px; }
+#search-form input { flex: 1; min-width: 0; padding: 6px 12px; font: 13px var(--sp-fonte-texto); border: 2px solid var(--sp-rosa-400); border-radius: 999px; }
+#search-form button { padding: 0 14px; font: bold 13px var(--sp-fonte-texto); color: var(--sp-branco); background: var(--sp-azul-700); border: 0; border-radius: 999px; cursor: pointer; }
+#search-form button:hover { background: var(--sp-rosa-700); }
+.ferramentas { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.ferramentas a { display: block; padding: 2px 12px; border: 2px solid var(--sp-rosa-400); border-radius: 999px; font-weight: bold; }
+#avatar { display: block; margin: 0 auto 10px; width: 96px; height: 96px; border-radius: 50%; border: 4px solid var(--sp-rosa-400); }
+.seguindo { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.seguindo img { display: block; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--sp-rosa-400); }
+
+/* ---------- Widget Bem-vindos: tudo centralizado (inclusive HTML colado na descricao) ---------- */
+.bem-vindos, .bem-vindos .rte { text-align: center; }
+.bem-vindos .rte * { float: none !important; }
+.bem-vindos .rte p, .bem-vindos .rte div { margin: 0 0 .6em; text-align: center; }
+.bem-vindos .rte img { display: inline-block; max-width: 100%; margin: 2px 5px; vertical-align: middle; }
+.bem-vindos .rte ul, .bem-vindos .rte ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 .6em; padding: 0; list-style: none; }
+.bem-vindos .rte li { margin: 0; padding: 0; }
+.bem-vindos .menuattitude, .bem-vindos .rte li a:only-child:not(:has(img)) {
+  display: inline-block; margin: 3px; padding: 0 14px; font: 15px/24px var(--sp-fonte-menu); color: var(--sp-texto);
+  background: var(--sp-rosa-400); border: 2px solid var(--sp-rosa-400); border-radius: 999px;
+}
+.bem-vindos .menuattitude a { color: var(--sp-texto); }
+.bem-vindos .menuattitude:hover { background: var(--sp-azul-700); border-color: var(--sp-azul-700); }
+.bem-vindos .menuattitude:hover a { color: var(--sp-branco); }
+
+/* ---------- Trilha de reblogs e navegacao entre posts ---------- */
+.reblog-trail { margin-top: 12px; }
+.reblog-item { margin: 10px 0; padding-left: 12px; border-left: 3px solid var(--sp-rosa-200); }
+.reblog-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-weight: bold; }
+.reblog-avatar { border-radius: 50%; border: 2px solid var(--sp-rosa-400); }
+.post-nav { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 var(--sp-gap); }
+.post-nav a { padding: 6px 14px; font-weight: bold; background: var(--sp-branco); border: 2px solid var(--sp-rosa-400); border-radius: 999px; }
+.post-nav a:hover { color: var(--sp-branco); background: var(--sp-azul-700); border-color: var(--sp-azul-700); }
+.post-blog:visited { color: var(--sp-azul-700); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } .photo a:hover img, .photoset a:hover img { transform: none; } }
+
+/* ---------- Notas e comentarios ---------- */
+.notas { background: var(--sp-branco); border-radius: 8px; box-shadow: 0 4px 16px var(--sp-sombra); padding: 14px; margin: 0 0 var(--sp-gap); }
+.notas h2 { margin: 0 0 8px; font: normal 22px var(--sp-fonte-menu); color: var(--sp-rosa-700); }
+ol.notes { margin: 0; padding: 0; list-style: none; }
+ol.notes li { padding: 6px 0; border-bottom: 1px dotted var(--sp-rosa-200); }
+ol.notes img.avatar { width: 24px; height: 24px; border-radius: 50%; vertical-align: middle; margin-right: 6px; }
+
+/* ---------- Rodape e botao de topo ---------- */
+#rodape { margin: 10px 0 0; padding: 12px 8px; text-align: center; font-weight: bold; background: var(--sp-rosa-200); border-top: 4px solid var(--sp-rosa-400); }
+#rodape a, #rodape a:visited { color: var(--sp-azul-900); }
+#rodape a:hover { color: var(--sp-rosa-700); text-decoration: underline; }
+#sp-top {
+  position: fixed; right: 16px; bottom: 16px; z-index: 1000; width: 44px; height: 44px; border: 2px solid var(--sp-branco); border-radius: 50%;
+  color: var(--sp-branco); font: bold 22px/1 var(--sp-fonte-texto); cursor: pointer; box-shadow: 0 3px 10px var(--sp-sombra);
+  background: linear-gradient(135deg, var(--sp-rosa-600), var(--sp-azul-700));
+}
+#sp-top[hidden] { display: none; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 860px) {
+  #container { flex-direction: column; align-items: stretch; padding: 12px 0; }
+  #sidebar { flex: none; width: 100%; }
+  .post .data { position: static; display: inline-block; margin: 0 0 10px; }
+  .post-topo { padding-right: 0; }
+  .post-titulo { padding: 0; }
+  #title { padding: 4px 0 0; }
+  /* menu suspenso */
+  #menu-toggle {
+    display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; padding: 6px 16px;
+    font: 18px/1.2 var(--sp-fonte-menu); color: var(--sp-texto); background: var(--sp-rosa-400); border: 2px solid var(--sp-rosa-400);
+    border-radius: 999px; box-shadow: 0 2px 6px var(--sp-sombra); cursor: pointer;
+  }
+  #menu-toggle:after { content: '\25BE'; transition: transform .2s; }
+  #menu-toggle[aria-expanded="true"]:after { transform: rotate(180deg); }
+  #menu.js ul {
+    display: none; flex-direction: column; flex-wrap: nowrap; gap: 2px; position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 50;
+    background: var(--sp-branco); border: 2px solid var(--sp-rosa-400); border-radius: 16px; padding: 6px; box-shadow: 0 8px 20px var(--sp-sombra);
+  }
+  #menu.js ul.aberto { display: flex; }
+  #menu.js li a { min-width: 0; text-align: left; line-height: 1.2; padding: 12px 14px; background: transparent; border: 0; border-radius: 10px; box-shadow: none; }
+  #menu.js li a:hover { background: var(--sp-azul-700); color: var(--sp-branco); }
+}
+@media (max-width: 480px) {
+  .post { padding: 16px 10px; }
+  .post-titulo { font-size: 24px; }
+  .meta { font-size: 18px; }
+  .widget h2 { font-size: 21px; }
+  #sp-pagenavi a, #sp-pagenavi span { min-width: 34px; padding: 5px 9px; font-size: 15px; }
+  #sp-pagenavi .extremo { display: none; }
+  #sp-top { right: 10px; bottom: 10px; }
+}
+{CustomCSS}
+</style>
+</head>
+<body>
+
+<header id="title" class="wrap">
+  {block:IfHeaderImage}<a href="/" title="{Title}"><img src="{image:Header}" alt="{Title}" fetchpriority="high"></a><h1 class="sp-visually-hidden">{Title}</h1>{/block:IfHeaderImage}
+  {block:IfNotHeaderImage}<h1 class="texto"><a href="/">{Title}</a></h1>{/block:IfNotHeaderImage}
+</header>
+
+<nav id="menu" class="wrap" aria-label="Menu principal">
+  <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="menu-lista">&#9776; Menu</button>
+  <ul id="menu-lista">
+    <li><a href="{text:Blog principal URL}">Blog principal</a></li>
+    <li><a href="/">In&iacute;cio</a></li>
+    {block:HasPages}{block:Pages}<li><a href="{URL}">{Label}</a></li>{/block:Pages}{/block:HasPages}
+    {block:AskEnabled}<li><a href="/ask">{AskLabel}</a></li>{/block:AskEnabled}
+    {block:SubmissionsEnabled}<li><a href="/submit">{SubmitLabel}</a></li>{/block:SubmissionsEnabled}
+    <li><a href="/archive">Arquivo</a></li>
+  </ul>
+</nav>
+
+<div id="container" class="wrap">
+
+<main id="posts">
+{block:SearchPage}<div class="notas"><h2>Busca: {SearchQuery}</h2>{block:NoSearchResults}<p>Nenhum resultado encontrado.</p>{/block:NoSearchResults}</div>{/block:SearchPage}
+{block:TagPage}<div class="notas"><h2>Tag: {Tag}</h2></div>{/block:TagPage}
+
+{block:Posts}
+<article id="post-{PostID}" class="post type-{PostType}">
+  <header class="post-topo">
+    <a href="/"><img class="post-avatar" src="{PortraitURL-48}" alt="" width="40" height="40" loading="lazy"></a>
+    <div class="post-quem">
+      <a class="post-blog" href="/">{Title}</a>
+      {block:RebloggedFrom}<span class="rebloggou">&#8635; <a href="{ReblogParentURL}">{ReblogParentName}</a></span>{/block:RebloggedFrom}
+    </div>
+  </header>
+  {block:Date}<div class="data"><a href="{Permalink}">{DayOfMonthWithZero}/{MonthNumberWithZero}/{Year}</a></div>{/block:Date}
+
+  {block:Text}
+    {block:Title}<h2 class="post-titulo"><a href="{Permalink}">{Title}</a></h2>{/block:Title}
+    {block:NotReblog}<div class="rte">{Body}</div>{/block:NotReblog}
+    {block:RebloggedFrom}
+    <div class="reblog-trail">
+      {block:Reblogs}
+      <div class="reblog-item">
+        <div class="reblog-header">{block:HasAvatar}<img class="reblog-avatar" src="{PortraitURL-24}" alt="" width="24" height="24" loading="lazy">{/block:HasAvatar}{block:IsActive}<a href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span>{Username}</span>{/block:IsDeactivated}</div>
+        <div class="reblog-body rte">{Body}</div>
+      </div>
+      {/block:Reblogs}
+    </div>
+    {/block:RebloggedFrom}
+  {/block:Text}
+
+  {block:Photo}
+    <figure class="photo">
+      {block:IndexPage}<a href="{Permalink}"><img src="{PhotoURL-500}" alt="{PhotoAlt}" loading="lazy"></a>{/block:IndexPage}
+      {block:PermalinkPage}<a href="{PhotoURL-1280}" target="_blank" rel="noopener"><img src="{PhotoURL-1280}" alt="{PhotoAlt}"></a>{/block:PermalinkPage}
+    </figure>
+    {block:NotReblog}{block:Caption}<figcaption class="rte">{Caption}</figcaption>{/block:Caption}{/block:NotReblog}
+    {block:RebloggedFrom}
+    <div class="reblog-trail">
+      {block:Reblogs}
+      <div class="reblog-item">
+        <div class="reblog-header">{block:HasAvatar}<img class="reblog-avatar" src="{PortraitURL-24}" alt="" width="24" height="24" loading="lazy">{/block:HasAvatar}{block:IsActive}<a href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span>{Username}</span>{/block:IsDeactivated}</div>
+        <div class="reblog-body rte">{Body}</div>
+      </div>
+      {/block:Reblogs}
+    </div>
+    {/block:RebloggedFrom}
+  {/block:Photo}
+
+  {block:Photoset}
+    <figure class="photoset">
+      {block:Photos}<a href="{PhotoURL-1280}" target="_blank" rel="noopener"><img src="{PhotoURL-500}" alt="{PhotoAlt}" loading="lazy"></a>{/block:Photos}
+    </figure>
+    {block:NotReblog}{block:Caption}<figcaption class="rte">{Caption}</figcaption>{/block:Caption}{/block:NotReblog}
+    {block:RebloggedFrom}
+    <div class="reblog-trail">
+      {block:Reblogs}
+      <div class="reblog-item">
+        <div class="reblog-header">{block:HasAvatar}<img class="reblog-avatar" src="{PortraitURL-24}" alt="" width="24" height="24" loading="lazy">{/block:HasAvatar}{block:IsActive}<a href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span>{Username}</span>{/block:IsDeactivated}</div>
+        <div class="reblog-body rte">{Body}</div>
+      </div>
+      {/block:Reblogs}
+    </div>
+    {/block:RebloggedFrom}
+  {/block:Photoset}
+
+  {block:Quote}
+    <div class="quote">{Quote}</div>
+    {block:Source}<figcaption class="rte">{Source}</figcaption>{/block:Source}
+  {/block:Quote}
+
+  {block:Link}
+    <h2 class="post-titulo link-title"><a href="{URL}" {Target} rel="noopener">{Name}</a></h2>
+    {block:NotReblog}{block:Description}<div class="rte">{Description}</div>{/block:Description}{/block:NotReblog}
+    {block:RebloggedFrom}
+    <div class="reblog-trail">
+      {block:Reblogs}
+      <div class="reblog-item">
+        <div class="reblog-header">{block:HasAvatar}<img class="reblog-avatar" src="{PortraitURL-24}" alt="" width="24" height="24" loading="lazy">{/block:HasAvatar}{block:IsActive}<a href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span>{Username}</span>{/block:IsDeactivated}</div>
+        <div class="reblog-body rte">{Body}</div>
+      </div>
+      {/block:Reblogs}
+    </div>
+    {/block:RebloggedFrom}
+  {/block:Link}
+
+  {block:Chat}
+    {block:Title}<h2 class="post-titulo"><a href="{Permalink}">{Title}</a></h2>{/block:Title}
+    <ul class="chat">{block:Lines}<li>{block:Label}<span class="quem">{Label}</span> {/block:Label}{Line}</li>{/block:Lines}</ul>
+  {/block:Chat}
+
+  {block:Audio}
+    <figure>
+      {block:AlbumArt}<img src="{AlbumArtURL}" alt="" width="200">{/block:AlbumArt}
+      {block:AudioEmbed}<div class="embed">{AudioEmbed-500}</div>{/block:AudioEmbed}
+      {block:AudioPlayer}<div class="audioplayer">{AudioPlayer}</div>{/block:AudioPlayer}
+      <p class="audio-details">{block:TrackName}<b>{TrackName}</b>{/block:TrackName}{block:Artist} &mdash; {Artist}{/block:Artist}{block:Album} ({Album}){/block:Album}</p>
+    </figure>
+    {block:NotReblog}{block:Caption}<figcaption class="rte">{Caption}</figcaption>{/block:Caption}{/block:NotReblog}
+    {block:RebloggedFrom}
+    <div class="reblog-trail">
+      {block:Reblogs}
+      <div class="reblog-item">
+        <div class="reblog-header">{block:HasAvatar}<img class="reblog-avatar" src="{PortraitURL-24}" alt="" width="24" height="24" loading="lazy">{/block:HasAvatar}{block:IsActive}<a href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span>{Username}</span>{/block:IsDeactivated}</div>
+        <div class="reblog-body rte">{Body}</div>
+      </div>
+      {/block:Reblogs}
+    </div>
+    {/block:RebloggedFrom}
+  {/block:Audio}
+
+  {block:Video}
+    <figure class="embed">{Video-700}</figure>
+    {block:NotReblog}{block:Caption}<figcaption class="rte">{Caption}</figcaption>{/block:Caption}{/block:NotReblog}
+    {block:RebloggedFrom}
+    <div class="reblog-trail">
+      {block:Reblogs}
+      <div class="reblog-item">
+        <div class="reblog-header">{block:HasAvatar}<img class="reblog-avatar" src="{PortraitURL-24}" alt="" width="24" height="24" loading="lazy">{/block:HasAvatar}{block:IsActive}<a href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span>{Username}</span>{/block:IsDeactivated}</div>
+        <div class="reblog-body rte">{Body}</div>
+      </div>
+      {/block:Reblogs}
+    </div>
+    {/block:RebloggedFrom}
+  {/block:Video}
+
+  {block:Answer}
+    <div class="asker"><img src="{AskerPortraitURL-48}" alt=""><b>{Asker}</b></div>
+    <div class="pergunta">{Question}</div>
+    {block:Answerer}<div class="rte">{Answer}</div>{/block:Answerer}
+    {block:NotReblog}<div class="rte">{Replies}</div>{/block:NotReblog}
+    {block:RebloggedFrom}
+    <div class="reblog-trail">
+      {block:Reblogs}
+      <div class="reblog-item">
+        <div class="reblog-header">{block:HasAvatar}<img class="reblog-avatar" src="{PortraitURL-24}" alt="" width="24" height="24" loading="lazy">{/block:HasAvatar}{block:IsActive}<a href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span>{Username}</span>{/block:IsDeactivated}</div>
+        <div class="reblog-body rte">{Body}</div>
+      </div>
+      {/block:Reblogs}
+    </div>
+    {/block:RebloggedFrom}
+  {/block:Answer}
+
+  <ul class="meta">
+    {block:RebloggedFrom}<li><a href="{ReblogParentURL}">via {ReblogParentTitle}</a></li>{/block:RebloggedFrom}
+    {block:NoteCount}<li><a href="{Permalink}#notes">{NoteCountWithLabel}</a></li>{/block:NoteCount}
+    {block:IfDisqusShortname}<li><a href="{Permalink}#disqus_thread">Coment&aacute;rios</a></li>{/block:IfDisqusShortname}
+    {block:HasTags}<li class="tags">{block:Tags}<a class="tag" href="{TagURL}">#{Tag}</a>{/block:Tags}</li>{/block:HasTags}
+  </ul>
+  <div class="acoes">
+  <ul class="share">
+    <li><a href="https://www.facebook.com/sharer/sharer.php?u={URLEncodedPermalink}" target="_blank" rel="noopener">Facebook</a></li>
+    <li><a href="https://x.com/intent/post?url={URLEncodedPermalink}" target="_blank" rel="noopener">X</a></li>
+    <li><a href="{ReblogURL}" target="_blank" rel="noopener">Tumblr</a></li>
+  </ul>
+  <div class="botoes">{ReblogButton color="black" size="22"}{LikeButton color="black" size="22"}</div>
+  </div>
+</article>
+{/block:Posts}
+
+{block:Pagination}
+<nav id="sp-pagenavi" data-total="{TotalPages}" aria-label="Pagina&ccedil;&atilde;o">
+  {block:PreviousPage}<a href="{PreviousPage}" title="P&aacute;gina anterior" aria-label="P&aacute;gina anterior">&lsaquo;</a>{/block:PreviousPage}{block:JumpPagination length="5"}{block:CurrentPage}<span class="atual pg" aria-current="page">{PageNumber}</span>{/block:CurrentPage}{block:JumpPage}<a class="pg" href="{URL}" title="P&aacute;gina {PageNumber}">{PageNumber}</a>{/block:JumpPage}{/block:JumpPagination}{block:NextPage}<a href="{NextPage}" title="Pr&oacute;xima p&aacute;gina" aria-label="Pr&oacute;xima p&aacute;gina">&rsaquo;</a>{/block:NextPage}
+</nav>
+{/block:Pagination}
+
+{block:PermalinkPagination}
+<nav class="post-nav" aria-label="Navega&ccedil;&atilde;o entre posts">
+  {block:PreviousPost}<a href="{PreviousPost}">&lsaquo; Post mais recente</a>{/block:PreviousPost}
+  {block:NextPost}<a href="{NextPost}">Post mais antigo &rsaquo;</a>{/block:NextPost}
+</nav>
+{/block:PermalinkPagination}
+
+{block:PermalinkPage}
+{block:Posts}
+{block:IfDisqusShortname}
+{block:Date}
+<div class="notas"><div id="disqus_thread"></div>
+<script>var disqus_url = "{Permalink}"; var disqus_title = "{block:PostTitle}{PostTitle}{/block:PostTitle}";
+(function () { var d = document.createElement('script'); d.async = true; d.src = 'https://{text:Disqus shortname}.disqus.com/embed.js'; document.head.appendChild(d); })();</script></div>
+{/block:Date}
+{/block:IfDisqusShortname}
+{block:PostNotes}<div class="notas" id="notes"><h2>{NoteCountWithLabel}</h2>{PostNotes}</div>{/block:PostNotes}
+{/block:Posts}
+{/block:PermalinkPage}
+</main>
+
+<aside id="sidebar">
+  {block:ifNotHideAboutSection}
+  <section class="widget bem-vindos">
+    <h2>Bem-vindos</h2>
+    {block:IfAvatarImage}<img id="avatar" src="{image:Avatar}" alt="">{/block:IfAvatarImage}
+    {block:Description}<div class="rte">{Description}</div>{/block:Description}
+  </section>
+  {/block:ifNotHideAboutSection}
+
+  <section class="widget">
+    <h2>Busca</h2>
+    <form id="search-form" action="/search" method="get" role="search">
+      <input type="search" name="q" placeholder="Buscar em {Title}" aria-label="Buscar">
+      <button type="submit">Ir</button>
+    </form>
+    <ul class="ferramentas">
+      <li><a href="/random">Aleat&oacute;rio</a></li>
+      <li><a href="/archive">Arquivo</a></li>
+      <li><a href="{RSS}">RSS</a></li>
+    </ul>
+  </section>
+
+  {block:IndexPage}
+  {block:IfDisplayFollowing}{block:Following}
+  <section class="widget">
+    <h2>Seguindo</h2>
+    <ul class="seguindo">{block:Followed}<li><a href="{FollowedURL}" title="{FollowedTitle}" target="_blank" rel="noopener"><img src="{FollowedPortraitURL-40}" alt="{FollowedTitle}" width="40" height="40" loading="lazy"></a></li>{/block:Followed}</ul>
+  </section>
+  {/block:Following}{/block:IfDisplayFollowing}
+  {block:IfDisplayLikes}{block:Likes}
+  <section class="widget">
+    <h2>Curtidas</h2>
+    {Likes limit="5" summarize="100" width="270"}
+  </section>
+  {/block:Likes}{/block:IfDisplayLikes}
+  {/block:IndexPage}
+</aside>
+
+</div>
+
+<footer id="rodape">
+  &copy; <a href="{text:Blog principal URL}">Sakura Planet</a> &ndash; 2011&ndash;<span id="sp-year">2026</span>. Todos os direitos reservados.
+  Tema baseado no Fluid, da Pixel Union.
+</footer>
+
+<button type="button" id="sp-top" aria-label="Voltar ao topo" title="Voltar ao topo" hidden>&#8593;</button>
+
+<script>
+(function () {
+  /* ano do rodape */
+  var y = document.getElementById('sp-year'); if (y) { y.textContent = new Date().getFullYear(); }
+
+  /* menu suspenso no celular */
+  var menu = document.getElementById('menu'), btn = document.getElementById('menu-toggle'), lista = document.getElementById('menu-lista');
+  if (menu && btn && lista) {
+    menu.classList.add('js');
+    var fechar = function () { lista.classList.remove('aberto'); btn.setAttribute('aria-expanded', 'false'); };
+    btn.addEventListener('click', function () { var a = lista.classList.toggle('aberto'); btn.setAttribute('aria-expanded', a ? 'true' : 'false'); });
+    lista.addEventListener('click', function (e) { if (e.target.closest('a')) { fechar(); } });
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) { fechar(); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fechar(); } });
+  }
+
+  /* voltar ao topo */
+  var top = document.getElementById('sp-top');
+  if (top) {
+    window.addEventListener('scroll', function () { top.hidden = window.pageYOffset < 200; }, { passive: true });
+    top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  }
+
+  /* paginacao: acrescenta "1 ..." e "... N" quando a janela de paginas nao os inclui */
+  var box = document.getElementById('sp-pagenavi');
+  if (box) {
+    var pgs = box.querySelectorAll('.pg'), total = parseInt(box.getAttribute('data-total'), 10) || 1;
+    if (pgs.length) {
+      var base = location.pathname.replace(/\/page\/\d+\/?$/, '').replace(/\/$/, '');
+      var mk = function (n, tag, cls) {
+        var el = document.createElement(tag); el.className = cls; el.textContent = tag === 'a' ? String(n) : '\u2026';
+        if (tag === 'a') { el.href = (n === 1 ? (base || '/') : base + '/page/' + n) + location.search; el.title = n === 1 ? 'Primeira' : '\u00DAltima'; }
+        return el;
+      };
+      var first = pgs[0], last = pgs[pgs.length - 1];
+      var fn = parseInt(first.textContent, 10), ln = parseInt(last.textContent, 10);
+      if (fn > 1) {
+        if (fn > 2) { first.parentNode.insertBefore(mk(0, 'span', 'pontos'), first); }
+        first.parentNode.insertBefore(mk(1, 'a', 'extremo'), first.previousSibling && first.previousSibling.className === 'pontos' ? first.previousSibling : first);
+      }
+      if (ln < total) {
+        var after = last.nextSibling;
+        if (ln < total - 1) { last.parentNode.insertBefore(mk(0, 'span', 'pontos'), after); }
+        last.parentNode.insertBefore(mk(total, 'a', 'extremo'), after && after.className === 'pontos' ? after.nextSibling : after);
+      }
+    }
+  }
+})();
+</script>
+
+{block:IfGAMeasurementID}
+<script async src="https://www.googletagmanager.com/gtag/js?id={text:GA Measurement ID}"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', '{text:GA Measurement ID}');</script>
+{/block:IfGAMeasurementID}
+
+</body>
+</html>

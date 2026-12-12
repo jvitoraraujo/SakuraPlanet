@@ -52,13 +52,11 @@ O layout é de duas colunas (posts e sidebar à direita), com cabeçalho em bann
 ├── CHANGELOG.md
 ├── theme/
 │   └── sakura-planet-theme.xml     # tema para importar no Blogger
+├── tumblr/
+│   └── sakura-planet-tumblr.html   # tema equivalente para o Tumblr
 ├── assets/
-<<<<<<< HEAD
 │   ├── logo-sakura-planet.png      # logo/banner recolorido (1100×430, transparente)
 │   └── icones-sociais/             # Facebook, X, Tumblr e Instagram (rosa e azul, 128×128)
-=======
-│   └── logo-sakura-planet.png      # logo/banner recolorido (1100×430, transparente)
->>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
 └── docs/
     └── guia-visual.html            # guia visual (abra no navegador)
 ```
@@ -70,6 +68,14 @@ O layout é de duas colunas (posts e sidebar à direita), com cabeçalho em bann
 4. Confira a configuração abaixo e teste o blog.
 
 Antes de publicar, abra a página inicial, um marcador, a busca e um post, no computador e no celular, e teste uma página numerada.
+
+## Tema para Tumblr
+O arquivo `tumblr/sakura-planet-tumblr.html` leva a mesma identidade para o Tumblr do Sakura Planet (sakuraplanetscc.tumblr.com): paleta, fontes, logo, menu em pílulas (suspenso no celular), cartões de post, sidebar alinhada e paginação numerada.
+
+- **Instalar:** no Tumblr, abra **Personalizar › Editar HTML**, cole o conteúdo do arquivo e salve.
+- **Opções:** em **Personalizar** é possível trocar o cabeçalho (logo), o avatar, o fundo, o link do blog principal, o Disqus e o ID do Google Analytics (GA4).
+- **Base:** reescrita do tema gratuito *Fluid*, da Pixel Union, sem jQuery e sem CSS ou JavaScript externos do tema original.
+- **Removido do original:** rolagem infinita, lightbox, apresentação de fotos em slideshow, player de áudio fixo, widgets de Twitter, Flickr e Instagram (as APIs deixaram de existir ou exigem chave), botão do Google+ e o código de conversão da Pixel Union.
 
 ## Configuração
 - **Celular:** o tema já é responsivo. Para garantir que o Blogger não use o modelo simplificado, abra **Tema › ⚙ ao lado de "Personalizar" › Tema para dispositivos móveis** e escolha **"Não. Mostrar o modelo para computador em dispositivos móveis"**. Há também um script de reserva no `<head>` que troca `?m=1` por `?m=0`.
@@ -104,17 +110,13 @@ Regras principais:
 - Com o modelo móvel do Blogger desativado, recursos exclusivos dele (como a capa em lista) deixam de existir.
 
 ## Créditos
+- **Tema Tumblr "Fluid"** (base da versão para Tumblr): Pixel Union.
 - **Modelo base "Travel"**: Sookhee Lee — [plyfly.net](https://www.plyfly.net).
 - **Estilo de comentários**: papogarota.com.br.
 - **Personalização da data dos posts**: Garota do Olhar Sincero.
-<<<<<<< HEAD
 - **Design e criação do Sakura Planet**: Vitor Araújo ([@chaosdevacelli](https://x.com/chaosdevacelli)).
 - **Padronização visual, correções e paginação numerada (2026)**: feitas com apoio do Claude, da Anthropic.
 - **Ícones sociais**: glifos do [Font Awesome Free](https://fontawesome.com) (CC BY 4.0), recoloridos para a paleta.
-=======
-- **Design e criação do Sakura Planet**: Vitor Araújo ([@chaosdevacelli](https://twitter.com/chaosdevacelli)).
-- **Padronização visual, correções e paginação numerada (2026)**: feitas com apoio do Claude, da Anthropic.
->>>>>>> 287f5d0b59d17fb6580397a161ea31a056646827
 - **Banner e ilustração**: arte original do Sakura Planet, com as personagens de *Card Captor Sakura*.
 
 ## Direitos autorais
