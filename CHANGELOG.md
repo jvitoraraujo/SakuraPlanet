@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.6.4 — Dezembro de 2026
+
+### Tumblr
+- Cadeia de reblogs: quando o Tumblr não informa o nome do autor de um item (`{Username}` vazio), o item mostrava o avatar do próprio blog e nenhum nome. Agora um script completa nome, link e avatar com a conta de origem do post (`data-root` e `data-parent` no `<article>`). Se o avatar não carregar, ele é ocultado em vez de mostrar o do próprio blog.
+
+## 1.6.3 — Dezembro de 2026
+
+### Tumblr
+- Avatares de reblog (linha "↻ nome" e cabeçalho de cada item da cadeia) passam a usar o endereço público de avatar do Tumblr (`api.tumblr.com/v2/blog/<nome>.tumblr.com/avatar/24`), indexado pelo nome da conta que foi reblogada. A variável de retrato do tema fica como alternativa se a imagem falhar.
+
+## 1.6.2 — Dezembro de 2026
+
+### Tumblr
+- Em posts reblogados, a indicação "↻ nome" agora mostra o avatar da conta de origem (18 px, circular, com borda rosa) antes do nome, ambos com link para o blog.
+
 ## 1.6.1 — Dezembro de 2026
 
 ### Tumblr

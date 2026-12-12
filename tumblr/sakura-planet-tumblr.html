@@ -169,6 +169,8 @@ figcaption { margin-top: 10px; text-align: left; }
 .post-quem { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
 .post-blog { font: bold 14px var(--sp-fonte-texto); color: var(--sp-azul-700); }
 .rebloggou { font-size: 12px; color: var(--sp-texto-suave); }
+.rebloggou a { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
+.rebloggou-avatar { display: block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--sp-rosa-400); }
 .acoes { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .acoes .share { margin: 0; }
 .botoes { display: flex; align-items: center; gap: 10px; }
@@ -310,12 +312,12 @@ ol.notes img.avatar { width: 24px; height: 24px; border-radius: 50%; vertical-al
 {block:TagPage}<div class="notas"><h2>Tag: {Tag}</h2></div>{/block:TagPage}
 
 {block:Posts}
-<article id="post-{PostID}" class="post type-{PostType}">
+<article id="post-{PostID}" class="post type-{PostType}" {block:RebloggedFrom}data-parent="{ReblogParentName}" data-root="{ReblogRootName}"{/block:RebloggedFrom}>
   <header class="post-topo">
     <a href="/"><img class="post-avatar" src="{PortraitURL-48}" alt="" width="40" height="40" loading="lazy"></a>
     <div class="post-quem">
       <a class="post-blog" href="/">{Title}</a>
-      {block:RebloggedFrom}<span class="rebloggou">&#8635; <a href="{ReblogParentURL}">{ReblogParentName}</a></span>{/block:RebloggedFrom}
+      {block:RebloggedFrom}<span class="rebloggou">&#8635; <a href="{ReblogParentURL}"><img class="rebloggou-avatar" src="https://api.tumblr.com/v2/blog/{ReblogParentName}.tumblr.com/avatar/24" onerror="this.onerror=null;this.src='{ReblogParentPortraitURL-24}'" alt="" width="18" height="18" loading="lazy">{ReblogParentName}</a></span>{/block:RebloggedFrom}
     </div>
   </header>
   {block:Date}<div class="data"><a href="{Permalink}">{DayOfMonthWithZero}/{MonthNumberWithZero}/{Year}</a></div>{/block:Date}
@@ -327,7 +329,7 @@ ol.notes img.avatar { width: 24px; height: 24px; border-radius: 50%; vertical-al
     <div class="reblog-trail">
       {block:Reblogs}
       <div class="reblog-item">
-        <div class="reblog-header">{block:HasAvatar}<img class="reblog-avatar" src="{PortraitURL-24}" alt="" width="24" height="24" loading="lazy">{/block:HasAvatar}{block:IsActive}<a href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span>{Username}</span>{/block:IsDeactivated}</div>
+        <div class="reblog-header"><img class="reblog-avatar" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="24" height="24" loading="lazy">{block:IsActive}<a class="reblog-nome" href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span class="reblog-nome">{Username}</span>{/block:IsDeactivated}</div>
         <div class="reblog-body rte">{Body}</div>
       </div>
       {/block:Reblogs}
@@ -345,7 +347,7 @@ ol.notes img.avatar { width: 24px; height: 24px; border-radius: 50%; vertical-al
     <div class="reblog-trail">
       {block:Reblogs}
       <div class="reblog-item">
-        <div class="reblog-header">{block:HasAvatar}<img class="reblog-avatar" src="{PortraitURL-24}" alt="" width="24" height="24" loading="lazy">{/block:HasAvatar}{block:IsActive}<a href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span>{Username}</span>{/block:IsDeactivated}</div>
+        <div class="reblog-header"><img class="reblog-avatar" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="24" height="24" loading="lazy">{block:IsActive}<a class="reblog-nome" href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span class="reblog-nome">{Username}</span>{/block:IsDeactivated}</div>
         <div class="reblog-body rte">{Body}</div>
       </div>
       {/block:Reblogs}
@@ -362,7 +364,7 @@ ol.notes img.avatar { width: 24px; height: 24px; border-radius: 50%; vertical-al
     <div class="reblog-trail">
       {block:Reblogs}
       <div class="reblog-item">
-        <div class="reblog-header">{block:HasAvatar}<img class="reblog-avatar" src="{PortraitURL-24}" alt="" width="24" height="24" loading="lazy">{/block:HasAvatar}{block:IsActive}<a href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span>{Username}</span>{/block:IsDeactivated}</div>
+        <div class="reblog-header"><img class="reblog-avatar" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="24" height="24" loading="lazy">{block:IsActive}<a class="reblog-nome" href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span class="reblog-nome">{Username}</span>{/block:IsDeactivated}</div>
         <div class="reblog-body rte">{Body}</div>
       </div>
       {/block:Reblogs}
@@ -382,7 +384,7 @@ ol.notes img.avatar { width: 24px; height: 24px; border-radius: 50%; vertical-al
     <div class="reblog-trail">
       {block:Reblogs}
       <div class="reblog-item">
-        <div class="reblog-header">{block:HasAvatar}<img class="reblog-avatar" src="{PortraitURL-24}" alt="" width="24" height="24" loading="lazy">{/block:HasAvatar}{block:IsActive}<a href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span>{Username}</span>{/block:IsDeactivated}</div>
+        <div class="reblog-header"><img class="reblog-avatar" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="24" height="24" loading="lazy">{block:IsActive}<a class="reblog-nome" href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span class="reblog-nome">{Username}</span>{/block:IsDeactivated}</div>
         <div class="reblog-body rte">{Body}</div>
       </div>
       {/block:Reblogs}
@@ -407,7 +409,7 @@ ol.notes img.avatar { width: 24px; height: 24px; border-radius: 50%; vertical-al
     <div class="reblog-trail">
       {block:Reblogs}
       <div class="reblog-item">
-        <div class="reblog-header">{block:HasAvatar}<img class="reblog-avatar" src="{PortraitURL-24}" alt="" width="24" height="24" loading="lazy">{/block:HasAvatar}{block:IsActive}<a href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span>{Username}</span>{/block:IsDeactivated}</div>
+        <div class="reblog-header"><img class="reblog-avatar" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="24" height="24" loading="lazy">{block:IsActive}<a class="reblog-nome" href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span class="reblog-nome">{Username}</span>{/block:IsDeactivated}</div>
         <div class="reblog-body rte">{Body}</div>
       </div>
       {/block:Reblogs}
@@ -422,7 +424,7 @@ ol.notes img.avatar { width: 24px; height: 24px; border-radius: 50%; vertical-al
     <div class="reblog-trail">
       {block:Reblogs}
       <div class="reblog-item">
-        <div class="reblog-header">{block:HasAvatar}<img class="reblog-avatar" src="{PortraitURL-24}" alt="" width="24" height="24" loading="lazy">{/block:HasAvatar}{block:IsActive}<a href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span>{Username}</span>{/block:IsDeactivated}</div>
+        <div class="reblog-header"><img class="reblog-avatar" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="24" height="24" loading="lazy">{block:IsActive}<a class="reblog-nome" href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span class="reblog-nome">{Username}</span>{/block:IsDeactivated}</div>
         <div class="reblog-body rte">{Body}</div>
       </div>
       {/block:Reblogs}
@@ -439,7 +441,7 @@ ol.notes img.avatar { width: 24px; height: 24px; border-radius: 50%; vertical-al
     <div class="reblog-trail">
       {block:Reblogs}
       <div class="reblog-item">
-        <div class="reblog-header">{block:HasAvatar}<img class="reblog-avatar" src="{PortraitURL-24}" alt="" width="24" height="24" loading="lazy">{/block:HasAvatar}{block:IsActive}<a href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span>{Username}</span>{/block:IsDeactivated}</div>
+        <div class="reblog-header"><img class="reblog-avatar" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="24" height="24" loading="lazy">{block:IsActive}<a class="reblog-nome" href="{Permalink}">{Username}</a>{/block:IsActive}{block:IsDeactivated}<span class="reblog-nome">{Username}</span>{/block:IsDeactivated}</div>
         <div class="reblog-body rte">{Body}</div>
       </div>
       {/block:Reblogs}
@@ -559,6 +561,27 @@ ol.notes img.avatar { width: 24px; height: 24px; border-radius: 50%; vertical-al
   if (top) {
     window.addEventListener('scroll', function () { top.hidden = window.pageYOffset < 200; }, { passive: true });
     top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  }
+
+  /* cadeia de reblogs: avatar e nome de cada autor (usa a conta de origem quando o tema nao informa o nome) */
+  var posts = document.querySelectorAll('.post');
+  for (var p = 0; p < posts.length; p++) {
+    var origem = posts[p].getAttribute('data-root') || posts[p].getAttribute('data-parent') || '';
+    var itens = posts[p].querySelectorAll('.reblog-item');
+    for (var k = 0; k < itens.length; k++) {
+      var cab = itens[k].querySelector('.reblog-header'), alvo = itens[k].querySelector('.reblog-nome'), img = itens[k].querySelector('.reblog-avatar');
+      var nome = alvo ? alvo.textContent.replace(/\s+/g, '') : '';
+      if (!nome && origem) {
+        nome = origem;
+        if (!alvo) { alvo = document.createElement('a'); alvo.className = 'reblog-nome'; cab.appendChild(alvo); }
+        alvo.textContent = nome;
+        if (alvo.tagName === 'A') { alvo.href = 'https://' + nome + '.tumblr.com/'; }
+      }
+      if (img) {
+        if (nome) { img.onerror = function () { this.style.display = 'none'; }; img.src = 'https://api.tumblr.com/v2/blog/' + encodeURIComponent(nome) + '.tumblr.com/avatar/24'; }
+        else { img.style.display = 'none'; }
+      }
+    }
   }
 
   /* paginacao: acrescenta "1 ..." e "... N" quando a janela de paginas nao os inclui */
