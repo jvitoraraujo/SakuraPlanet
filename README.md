@@ -79,7 +79,7 @@ O arquivo `tumblr/sakura-planet-tumblr.html` leva a mesma identidade para o Tumb
 
 ## Configuração
 - **Celular:** o tema já é responsivo. Para garantir que o Blogger não use o modelo simplificado, abra **Tema › ⚙ ao lado de "Personalizar" › Tema para dispositivos móveis** e escolha **"Não. Mostrar o modelo para computador em dispositivos móveis"**. Há também um script de reserva no `<head>` que troca `?m=1` por `?m=0`.
-- **Postagens por página:** em `Configurações › Postagens`, o campo "Número de postagens na página principal" deve ser igual ao valor `perPage` do script do `page-navi` (padrão: `5`). Se forem diferentes, a contagem de páginas fica errada.
+- **Postagens por página:** o script detecta sozinho quantos posts a página mostra. O valor `perPage` do `page-navi` (padrão: `5`) só é usado se a detecção falhar.
 - **Menu:** edite o gadget HTML do topo. Cada item segue o padrão `<div class="menuattitude"><a href="...">Nome</a></div>`. O botão do menu suspenso é criado por script, então não precisa de marcação extra; mantenha todos os itens juntos no mesmo gadget.
 - **AdSense:** o ID do editor está no cabeçalho do XML e no gadget "Publicidade". Troque pelo seu se reutilizar o tema.
 

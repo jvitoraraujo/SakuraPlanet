@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.5 — Dezembro de 2026
+
+### Blogger
+- **Paginação numerada repetia páginas:** na página inicial, o tema montava os links como `/?updated-max=...`, mas a raiz do blog ignora esse parâmetro e sempre mostra a primeira página. Agora usa `/search?updated-max=...`, como o próprio Blogger faz. Marcadores e busca já usavam o endereço correto.
+- A quantidade de posts por página passou a ser detectada sozinha (parâmetro `max-results` da URL ou contagem de posts exibidos), sem precisar coincidir com o valor `perPage` do script. O valor continua como último recurso.
+- Gadget espaçador `HTML4` removido de novo do XML (reapareceu no layout salvo do Blogger).
+
 ## 1.6.4 — Dezembro de 2026
 
 ### Tumblr

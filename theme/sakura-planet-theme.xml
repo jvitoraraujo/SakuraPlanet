@@ -890,7 +890,7 @@ head.appendChild(script);
         <div class='post-outer'>
           <b:include data='post' name='post'/>
 
-<center><img alt='' decoding='async' loading='lazy' src='https://3.bp.blogspot.com/-9c4z403gc3I/WHeNfgSyATI/AAAAAAAAFQY/Pm3pNqTd39cJ5iIQM-Dtl7cIBL_MauwJgCLcB/s620/barrinha.png'/></center> 
+<!-- <center><img alt='' decoding='async' loading='lazy' src='https://3.bp.blogspot.com/-9c4z403gc3I/WHeNfgSyATI/AAAAAAAAFQY/Pm3pNqTd39cJ5iIQM-Dtl7cIBL_MauwJgCLcB/s620/barrinha.png'/></center> -->
 
           <b:include cond='data:blog.pageType in {&quot;static_page&quot;,&quot;item&quot;}' data='post' name='comment_picker'/>
         </div>
@@ -1364,9 +1364,11 @@ head.appendChild(script);
   var qs = new URLSearchParams(loc.search);
   var label = loc.pathname.match(/^\/search\/label\/([^\/]+)/);
   var term = qs.get('q');
-  var perPage = parseInt(qs.get('max-results'), 10) || CFG.perPage;
+  var shown = document.querySelectorAll('.blog-posts .post-outer').length;
+  var perPage = parseInt(qs.get('max-results'), 10) || shown || CFG.perPage;
   var feedUrl = loc.origin + '/feeds/posts/summary' + (label ? '/-/' + label[1] : '');
-  var baseUrl = loc.origin + loc.pathname;
+  var firstUrl = loc.origin + loc.pathname;
+  var baseUrl = loc.origin + (loc.pathname === '/' ? '/search' : loc.pathname);
   var hash = loc.hash.match(/PageNo=(\d+)/);
   var current = hash ? parseInt(hash[1], 10) : 1;
 
@@ -1375,7 +1377,7 @@ head.appendChild(script);
     return fetch(url).then(function (r) { if (!r.ok) { throw new Error('feed'); } return r.json(); });
   }
   function go(n) {
-    if (n === 1) { loc.href = baseUrl + (term ? '?q=' + encodeURIComponent(term) : '') + '#PageNo=1'; return; }
+    if (n === 1) { loc.href = firstUrl + (term ? '?q=' + encodeURIComponent(term) : '') + '#PageNo=1'; return; }
     box.classList.add('sp-loading');
     feed('start-index=' + ((n - 1) * perPage) + '&max-results=1').then(function (j) {
       var d = j.feed.entry[0].published.$t.replace(/\.\d+/, '');
@@ -1978,13 +1980,7 @@ document.getElementById('sp-year').textContent = new Date().getFullYear();
       <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
       <b:widget-setting name='displayWidth'>200</b:widget-setting>
       <b:widget-setting name='link'/>
-      <b:widget-setting name='caption'><![CDATA[Online desde <b>17.03.2011</b>, o <b>Sakura Planet</b> é há mais de 15 anos sua melhor fonte de conteúdos sobre <i>CardCaptor Sakura</i>. <br><br> <div class="sp-social-icons">
-<a href="https://www.facebook.com/CCS.SakuraPlanet" rel="noopener" target="_blank" title="Facebook"><img alt="Facebook" height="35" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgdmqXSAY73nmsu22hqBNP6Ld3X_O2r1R0x8_MmrOCU1f-pU_-eT3Ob4sGrQBF8r9wvnXIBEcHLdYjcgG3AJDc2BIR4_uCPV7s6_0Vc6clOYH3xynpQzE_AZUkiL4GNunepIfV5Udomsq_vx1zZRsnNaezAbVUZMjvMhyJBAKOQWSbw_7_S6CbQmUNRQ2G3/s70/facebook-rosa.png" width="35"/></a>
-<a href="https://x.com/CCSakuraPlanet" rel="noopener" target="_blank" title="X (antigo Twitter)"><img alt="X (antigo Twitter)" height="35" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEidHLWXx7R0IHGIFKhBeyFu-bnDcI-MhsTu0cbHEHKqeGGfcSDAg_L12CdCr-kJ48IZLUDk_alM8UvAB11O7eDW2j4uBLlezKt8nl6WkGiIJDmQuCqpsnA_MoDqN1yi3Sf9hB1roLLowdxISjxRtQkZXf4wzmIpye1sYnqoorLkt1SqBc5h5NwzFC8uSF-l/s70/x-rosa.png" width="35"/></a>
-<a href="https://sakuraplanetscc.tumblr.com" rel="noopener" target="_blank" title="Tumblr"><img alt="Tumblr" height="35" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgp3N7-jGuaXu5NhjSt-ORrZEvxvPkGKKHzrez18ds5ep1ZG3j4G57bvZeAFAgoBIUIJN3pUTPEtSd-_Gjo73lHaR6HhnqFTvDt5gHk1-h6hC7Dr8fDEsAlXKvWAuN8MkHUFls92tDkEjXlMLxN_15USXXrjT2zyUIePcT6-D7jhEPULhLdbw7tr1OcOZCF/s70/tumblr-rosa.png" width="35"/></a>
-<a href="https://instagram.com/ccs_sakuraplanet" rel="noopener" target="_blank" title="Instagram"><img alt="Instagram" height="35" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiS5vlBeH_vYX833Gv2-fK-adi9ID3GvUJKBvHXJXcWEmfgDaB52UiV1SGaudg3I6BQ2eNyDHXwONRSiks5dQdmTMp-HsmVEKJrnBHzxaBwkaQm8tUAZypH-_XUUrbJi3xaXpKY6JtbpKckV5T1_cq30x3EeEzycPJW96x_nswa86cpdwRhmrhybRPpyIFi/s70/instagram-rosa.png" width="35"/></a>
-</div>
-]]></b:widget-setting>
+      <b:widget-setting name='caption'><![CDATA[Online desde <b>17.03.2011</b>, o <b>Sakura Planet</b> é há mais de 15 anos sua melhor fonte de conteúdos sobre <i>CardCaptor Sakura</i>. <br><br> <div class="sp-social-icons"><a href="https://www.facebook.com/CCS.SakuraPlanet" rel="noopener" target="_blank" title="Facebook"><img alt="Facebook" height="35" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgdmqXSAY73nmsu22hqBNP6Ld3X_O2r1R0x8_MmrOCU1f-pU_-eT3Ob4sGrQBF8r9wvnXIBEcHLdYjcgG3AJDc2BIR4_uCPV7s6_0Vc6clOYH3xynpQzE_AZUkiL4GNunepIfV5Udomsq_vx1zZRsnNaezAbVUZMjvMhyJBAKOQWSbw_7_S6CbQmUNRQ2G3/s70/facebook-rosa.png" width="35"/></a><a href="https://x.com/CCSakuraPlanet" rel="noopener" target="_blank" title="X (antigo Twitter)"><img alt="X (antigo Twitter)" height="35" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEidHLWXx7R0IHGIFKhBeyFu-bnDcI-MhsTu0cbHEHKqeGGfcSDAg_L12CdCr-kJ48IZLUDk_alM8UvAB11O7eDW2j4uBLlezKt8nl6WkGiIJDmQuCqpsnA_MoDqN1yi3Sf9hB1roLLowdxISjxRtQkZXf4wzmIpye1sYnqoorLkt1SqBc5h5NwzFC8uSF-l/s70/x-rosa.png" width="35"/></a><a href="https://sakuraplanet.tumblr.com/" rel="noopener" target="_blank" title="Tumblr"><img alt="Tumblr" height="35" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgp3N7-jGuaXu5NhjSt-ORrZEvxvPkGKKHzrez18ds5ep1ZG3j4G57bvZeAFAgoBIUIJN3pUTPEtSd-_Gjo73lHaR6HhnqFTvDt5gHk1-h6hC7Dr8fDEsAlXKvWAuN8MkHUFls92tDkEjXlMLxN_15USXXrjT2zyUIePcT6-D7jhEPULhLdbw7tr1OcOZCF/s70/tumblr-rosa.png" width="35"/></a><a href="https://instagram.com/ccs_sakuraplanet" rel="noopener" target="_blank" title="Instagram"><img alt="Instagram" height="35" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiS5vlBeH_vYX833Gv2-fK-adi9ID3GvUJKBvHXJXcWEmfgDaB52UiV1SGaudg3I6BQ2eNyDHXwONRSiks5dQdmTMp-HsmVEKJrnBHzxaBwkaQm8tUAZypH-_XUUrbJi3xaXpKY6JtbpKckV5T1_cq30x3EeEzycPJW96x_nswa86cpdwRhmrhybRPpyIFi/s70/instagram-rosa.png" width="35"/></a></div>]]></b:widget-setting>
     </b:widget-settings>
     <b:includable id='main'>
     <b:if cond='data:title != &quot;&quot;'>
